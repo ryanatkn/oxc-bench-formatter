@@ -74,8 +74,8 @@ async function main() {
   // which must fail the scenario rather than be timed as a fast partial run.
   //
   // tsv runs twice. The prettier, biome and oxfmt rows are timed the way npm
-  // installs them, through a Node bin (biome's spawns its native binary exactly
-  // as tsv's dispatcher does), so tsv-npm is tsv on that same footing and the
+  // installs them, through a Node bin (biome's then runs its native binary, as
+  // tsv's dispatcher does), so tsv-npm is tsv on that same footing and the
   // row to read against them; the bare-binary tsv row stays as the engine-side
   // figure and the baseline every ratio is taken against. bun-fmt is the Bun
   // binary run directly, as `bun fmt` runs, so bare tsv is its counterpart.

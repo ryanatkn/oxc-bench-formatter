@@ -53,12 +53,28 @@ dependency (not a binary) and, for the same JSX/keyword reasons, runs on a singl
 All sources are ESM `.mjs`. No test framework or hand-rolled linter — quality
 gating is delegated to **vite-plus** (`vp`): `prepare` runs `vp config`, staged
 files run `vp check --fix` (see `vite.config.ts`), and `.vite-hooks/pre-commit`
-runs `vp staged`. Package manager is pnpm 11 (pinned by `packageManager`); Node is pinned to `24`.
+runs `vp staged`. Package manager is pnpm 11 (pinned by `packageManager`); Node is pinned to `26`.
 
 ## Deviations from upstream
 
 What a merge from `oxc-project/bench-formatter` has to reconcile. Everything else
 is upstream's, untouched.
+
+**Not merged: upstream's redesign.** Upstream rewrote its harness around
+real-repo scenarios (#240, #244): the `bench-*/` directories, `bench-all*.mjs`
+and `init.sh` this fork builds on are gone there, replaced by a data-driven
+`config.mjs` / `setup.mjs` / `bench.mjs` / `report.mjs` with its own
+`results.json` shape. This fork stays on the previous architecture, merged up to
+upstream #223, and takes its formatter upgrades by hand. The commits between
+#223 and #240 are dependency bumps and README regenerations, plus #229's
+vite-plus catalog bump (1.1.0 → 1.5.1, override key `vite@*`) and #230's `vp
+check --no-error-on-unmatched-pattern` hook fix, both taken by hand (vite-plus
+1.1.0's `vp check` can't load oxfmt 0.81's config API). Rebasing onto
+the redesign is planned as its own piece of work: it means porting the tsv rows,
+the Svelte and delivery scenarios, preflight's scope-parity checks and the
+`results.json` tsv.fuz.dev reads. Worth keeping in view for that: upstream's
+rotation between rounds, its run-length cooldown, and hyperfine 2's
+instruction counts and peak RSS.
 
 - **Four formatters added**: tsv (the native binary from `@fuzdev/tsv`'s
   platform package, or `TSV_BIN`), rsvelte-fmt, tsv-wasm and bun-fmt — plus a
@@ -119,8 +135,10 @@ is upstream's, untouched.
   `./init.sh` when a corpus is missing; here it stops with `assertBenchReady`, so
   the one networked step stays outside the benchmark (see Running). `package.json`
   gained a `setup` script and both workflows an explicit `./init.sh` step.
-- **Tooling**: `.node-version` pinned to 24, `@rsvelte/fmt`, `@fuzdev/tsv`,
-  `@fuzdev/tsv-wasm` and `bun` added (with `@fuzdev/*` excluded from pnpm's
+- **Tooling**: `.node-version` pinned to 26 (upstream's is `lts/*`; tsv's
+  in-process bench, which this harness's results are read beside, runs Node 26,
+  and on 26.1+ `@fuzdev/tsv`'s dispatcher execs the binary rather than spawning
+  it), `@rsvelte/fmt`, `@fuzdev/tsv`, `@fuzdev/tsv-wasm` and `bun` added (with `@fuzdev/*` excluded from pnpm's
   release-age wait, and `bun`'s postinstall off in `allowBuilds`), and a root `.formatignore` that re-includes the two
   single-file corpora for tsv (see "Why the corpus must stay a git repo").
 
@@ -185,7 +203,7 @@ all, since all of its rows are tsv and tsv is non-configurable.
     location, since pnpm doesn't hoist it). No config file or flags (tsv is
     non-configurable); directory args recurse over `.ts`/`.svelte`/`.css` only.
   - `"tsv-npm"(files)` → `<projectRoot>/node_modules/.bin/bench-tsv-npm format <files>`
-    — the same binary through its Node dispatcher (`@fuzdev/tsv/bin.js`); runs
+    — the same binary through its Node dispatcher (`@fuzdev/tsv/bin.cjs`); runs
     wherever native tsv does. `"tsv-wasm"` is the same shape over
     `.bin/bench-tsv-wasm`. Both bins are shims the harness derives from pnpm's
     own — `resolveTsvNodeBin`, see "The tsv-npm row".
@@ -209,8 +227,9 @@ all, since all of its rows are tsv and tsv is non-configurable.
   not the tree's sum (`ru_maxrss` takes a max over waited-for children): a
   launcher and the native binary it spawns are never added together. So biome's
   and rsvelte-fmt's rows are their native binary's peak without the ~45 MB Node
-  launcher in front of it, tsv-npm's row is the Node dispatcher's own peak with
-  tsv's hidden under it, and the single-process tools (prettier, oxfmt, bun-fmt,
+  launcher in front of it, tsv-npm's row is the larger of the Node dispatcher's
+  peak and tsv's (it execs into tsv, and `ru_maxrss` survives the exec), and the
+  single-process tools (prettier, oxfmt, bun-fmt,
   tsv, tsv-wasm) are whole. It understates the launcher-style tools, never the others. Auto-detects `gtime` then `/usr/bin/time`; `checkGnuTime()` warns
   and skips memory if neither. `baseline` (required) names the row every ratio
   is taken against — tsv in the tsv scenarios, oxfmt in upstream's — so the
@@ -872,7 +891,7 @@ platform package. Two ways to get one in place:
   is whatever the lockfile pins. `init.sh` only confirms it resolves. Note pnpm
   keeps it under `node_modules/.pnpm/`, not hoisted to `node_modules/@fuzdev/`,
   which is why `resolveTsv` resolves it from `@fuzdev/tsv`'s real location the
-  way the package's own `bin.js` does.
+  way the package's own `bin.cjs` does.
 
 - **A local build (a dev branch, or a platform the package doesn't ship for):**
   build it in a tsv checkout and point the harness at it:
@@ -1136,7 +1155,7 @@ without a prebuilt native binary falls back to. It runs in one scenario,
 ## The Bun rows (bench-tsv-delivery)
 
 `tsv-npm-bun` and `tsv-wasm-bun` run the same two scripts as tsv-npm and
-tsv-wasm — `@fuzdev/tsv/bin.js` and `@fuzdev/tsv-wasm/cli.js` — on Bun instead
+tsv-wasm — `@fuzdev/tsv/bin.cjs` and `@fuzdev/tsv-wasm/cli.js` — on Bun instead
 of Node, so the delivery scenario answers "and on the other runtime?" too.
 
 - **Binary**: `resolveBun` (`shared/utils.mjs`) resolves the `@oven/bun-<triple>`
@@ -1153,8 +1172,9 @@ of Node, so the delivery scenario answers "and on the other runtime?" too.
   print under the same `error: ` prefix. Each has its own self-test case, since
   the runtime under the shared scripts differs.
 - **Reading the memory rows**: as with tsv-npm, GNU time reports the largest
-  single process, so `tsv-npm-bun` is the Bun dispatcher's peak (~20 MB, under
-  Node's ~50) with the native binary hidden under it, and `tsv-wasm-bun` is the
+  single process, so `tsv-npm-bun` is the larger of the Bun dispatcher's peak
+  (~30 MB, under Node's ~50) and the native binary's — Bun takes the same
+  `process.execve` path, and the peak survives the exec — and `tsv-wasm-bun` is the
   whole Bun process, heap plus the wasm instance's linear memory. Its User time
   runs well above wall on one file for the same reason tsv-wasm's does: the
   engine tiers wasm up on background threads.
@@ -1222,10 +1242,11 @@ scenarios where tsv faces other formatters (`bench-ts-only`,
 
 Not another build of tsv but another
 way of reaching the same native binary: [`@fuzdev/tsv`](https://www.npmjs.com/package/@fuzdev/tsv)'s
-`tsv` bin, a Node dispatcher that resolves the platform package's binary and
-`spawnSync`s it, forwarding argv, stdio, exit codes and signals verbatim. It is
-how `npx tsv` and most npm installs run tsv, so it is the delivery most users pay
-for: one Node cold start plus a spawn on top of the native row.
+`tsv` bin, a CommonJS Node dispatcher that resolves the platform package's
+binary and replaces its own process with it (`process.execve`, on Node 26.1+ and
+Bun; elsewhere a `spawnSync` forwarding argv, stdio, exit codes and signals). It
+is how `npx tsv` and most npm installs run tsv, so it is the delivery most users
+pay for: one Node cold start plus an exec on top of the native row.
 
 It runs in all four tsv scenarios, for two reasons:
 
@@ -1244,7 +1265,7 @@ It runs in all four tsv scenarios, for two reasons:
   tsv-wasm, and both on Bun.
 
 - **Binary**: `node_modules/.bin/bench-tsv-npm`, a harness-derived bin shim
-  over `@fuzdev/tsv/bin.js` (see the shim entry below for why it isn't
+  over `@fuzdev/tsv/bin.cjs` (see the shim entry below for why it isn't
   `.bin/tsv`). The binary it dispatches to is the very file the tsv row runs
   directly — unless `TSV_BIN` is set, which redirects only the tsv row: the
   dispatcher resolves its own platform package and never reads it, so under
@@ -1257,17 +1278,19 @@ It runs in all four tsv scenarios, for two reasons:
   the wrong distribution under this row's name. It has its own self-test case.
 - **Reading its numbers**: the difference between this row and the tsv row is
   the dispatch cost, and nothing else — same binary, same file, same thread
-  count. That cost is ~30 ms in every scenario, and the bin shim below is only a
-  tenth of it. Layer by layer (`hyperfine -N`, `--version`, 100 warm runs):
-  `node -e ""` 19.5 ms, an empty `.mjs` ~22, a `.mjs` importing the dispatcher's
-  five `node:` builtins 27.0, `node bin.js` 28.9, through the shim 32.4 — against
-  0.8 ms for the binary alone. So ~20 ms is Node, ~10 ms the dispatcher's own
-  ES-module entry, imports, resolve and spawn, ~3 ms the shim. Its memory row is **not** the Node process plus the child: GNU time
-  reports the largest single process in the tree, which here is the Node
-  dispatcher (~50 MB) whatever the binary under it uses — so the row is flat
-  across scenarios and says what the launcher costs, not what tsv does. biome's
-  and rsvelte-fmt's rows have the same shape from the other side (their native
-  binary outgrows the launcher, so the launcher is the part not counted).
+  count. That cost is ~25 ms in every scenario, and the bin shim below is a
+  little over a tenth of it. Layer by layer (`hyperfine -N`, `--version`, 100
+  warm runs, Node 26.13, tsv 0.9.0): `node -e ""` 20.6 ms, `node bin.cjs` 22.7,
+  through the shim 26.2 — against 0.9 ms for the binary alone. So ~20 ms is
+  Node, ~2 ms the dispatcher's CommonJS entry, resolve and exec, ~3 ms the
+  shim. Its memory row is **not** the Node process plus the binary: the
+  dispatcher execs into tsv, and a process's `ru_maxrss` survives the exec, so
+  GNU time reports the larger of the two — in practice the Node dispatcher's
+  ~50 MB, whatever the binary uses under it — so the row is flat across
+  scenarios and says what the launcher costs, not what tsv does. biome's
+  and rsvelte-fmt's rows read from the other side: their launcher spawns the
+  native binary as a child, a separate process that outgrows it, so the
+  launcher is the part not counted.
 - **The bin shim** (`resolveTsvNodeBin`). The other tools' rows go through
   pnpm's `node_modules/.bin/<tool>`, a generated `sh` script (`dirname`, `sed`,
   `uname`, a `command -v node`, then `exec node <bin script>`). Measured here

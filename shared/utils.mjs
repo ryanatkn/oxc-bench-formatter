@@ -142,7 +142,7 @@ function ratioOf(result, baseline) {
  * measured artifact is the published one, version-pinned by the lockfile like
  * every other formatter here and installable on CI. pnpm installs only the
  * matching optional dependency and does not hoist it, so it is resolved the way
- * the package's own `bin.js` does — from the real location of `@fuzdev/tsv`,
+ * the package's own `bin.cjs` does — from the real location of `@fuzdev/tsv`,
  * trying each platform package it declares — rather than by guessing a triple.
  *
  * Always returns a path: when nothing resolves, one that does not exist under the
@@ -220,7 +220,7 @@ export function resolveBun(projectRoot) {
 
 /** tsv's two Node-launched distributions: the package and the script its `tsv` bin names. */
 const TSV_NODE_BINS = {
-  "tsv-npm": { pkg: "@fuzdev/tsv", script: "bin.js" },
+  "tsv-npm": { pkg: "@fuzdev/tsv", script: "bin.cjs" },
   "tsv-wasm": { pkg: "@fuzdev/tsv-wasm", script: "cli.js" },
 };
 
@@ -660,8 +660,9 @@ export function createFormatters(projectRoot, configDir) {
   // (or `TSV_BIN`) — see `resolveTsv`.
   const tsvBin = resolveTsv(projectRoot).bin;
   // `@fuzdev/tsv`'s own `tsv` bin is a Node dispatcher that resolves that same
-  // platform binary and spawnSyncs it, forwarding argv, stdio, exit codes and
-  // signals — how anyone who installs tsv from npm runs it. Run through a bin
+  // platform binary and replaces its own process with it (`process.execve`, on
+  // Node 26.1+ and Bun; a forwarding `spawnSync` elsewhere) — how anyone who
+  // installs tsv from npm runs it. Run through a bin
   // shim of the harness's own, as the WASM CLI is (below): both packages claim
   // the `tsv` bin name — see `resolveTsvNodeBin`.
   const tsvNpmBin = resolveTsvNodeBin(projectRoot, "tsv-npm").command;
@@ -741,7 +742,7 @@ export function createFormatters(projectRoot, configDir) {
 
     // The native binary again, reached the way `npx tsv` reaches it: through
     // @fuzdev/tsv's Node dispatcher. Same output as the tsv row plus one Node
-    // cold start and a spawn — the delivery cost this row exists to measure.
+    // cold start and an exec — the delivery cost this row exists to measure.
     "tsv-npm": (files) => `${tsvNpmBin} format ${files}`,
 
     // The two rows above on Bun's runtime: same scripts, same native binary or
@@ -1656,7 +1657,8 @@ export function checkGnuTime() {
 // `%M` is the largest single process in the command's tree, not the tree's sum
 // (ru_maxrss is a max over waited-for children). A Node launcher plus the native
 // binary it spawns therefore reads as whichever is bigger: biome and rsvelte-fmt
-// as their binary, tsv-npm as its ~50 MB dispatcher.
+// as their binary, tsv-npm as its ~50 MB dispatcher (which execs into tsv, and
+// ru_maxrss survives the exec, so the same max holds in one process).
 //
 // Returns `{name, runs, crashes, mean, min, max, stddev}` — `mean` (and the rest)
 // null when no run produced a measurement, `crashes` the number of runs the

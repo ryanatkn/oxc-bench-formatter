@@ -21,27 +21,28 @@ Comparing execution time and memory usage of **Prettier**, **Biome**, **Oxfmt**,
 - [Bun](https://bun.sh/)'s built-in formatter (`bun fmt`, the `bun-fmt` row; new in Bun 1.4.4), in the three scenarios where tsv faces other formatters, configured from the same Prettier config as the Prettier row and run as the pinned `bun` devDependency's binary, with no Node in front
 - [tsv](https://tsv.fuz.dev/), as up to five rows — one per way of running it:
 
-| Row                            | What is timed                                                                                                                                                   | Scenarios                 |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `tsv`                          | the native binary, run directly                                                                                                                                 | every tsv scenario        |
-| `tsv-npm`                      | the same binary, started the way an npm install starts it (`npx tsv`, a `package.json` script): `@fuzdev/tsv`'s `tsv` bin, a Node script that spawns the binary | every tsv scenario        |
-| `tsv-wasm`                     | the same CLI contract, mirrored in JS over a WASM engine in Node (`@fuzdev/tsv-wasm`) — the package for platforms with no prebuilt binary                       | `bench-tsv-delivery` only |
-| `tsv-npm-bun` / `tsv-wasm-bun` | `tsv-npm` and `tsv-wasm` on Bun instead of Node (`bunx --bun tsv`)                                                                                              | `bench-tsv-delivery` only |
+| Row                            | What is timed                                                                                                                                                  | Scenarios                 |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `tsv`                          | the native binary, run directly                                                                                                                                | every tsv scenario        |
+| `tsv-npm`                      | the same binary, started the way an npm install starts it (`npx tsv`, a `package.json` script): `@fuzdev/tsv`'s `tsv` bin, a Node script that execs the binary | every tsv scenario        |
+| `tsv-wasm`                     | the same CLI contract, mirrored in JS over a WASM engine in Node (`@fuzdev/tsv-wasm`) — the package for platforms with no prebuilt binary                      | `bench-tsv-delivery` only |
+| `tsv-npm-bun` / `tsv-wasm-bun` | `tsv-npm` and `tsv-wasm` on Bun instead of Node (`bunx --bun tsv`)                                                                                             | `bench-tsv-delivery` only |
 
 `tsv` and `tsv-npm` do identical formatting work in the same binary. The only
-difference is the launch in front of `tsv-npm`, a fixed ~30 ms in the results
-below whatever the corpus — most of a single-file run, a shrinking share of a
-multi-file one. Timed layer by layer on this machine, that is ~20 ms of Node
-starting, ~10 ms of the dispatcher loading its modules and spawning the binary,
-and ~3 ms of pnpm's `.bin/` shell shim; the binary's own start is under 1 ms.
+difference is the launch in front of `tsv-npm`, a fixed ~25 ms whatever the
+corpus — most of a single-file run, a shrinking share of a multi-file one. Timed
+layer by layer on this machine, that is ~20 ms of Node starting, ~2 ms of the
+dispatcher resolving the binary and replacing its own process with it
+(`process.execve`, Node 26.1+ and Bun), and ~3 ms of pnpm's `.bin/` shell shim;
+the binary's own start is under 1 ms.
 
 **Read `tsv-npm` against the other formatters.** They are all timed through
-their npm bins, which start Node first too (Biome's and rsvelte-fmt's then spawn
-a native binary, exactly `tsv-npm`'s shape), so it is the like-for-like row.
+their npm bins, which start Node first too (Biome's and rsvelte-fmt's then run
+a native binary, as `tsv-npm` does), so it is the like-for-like row.
 The exception is `bun-fmt`: `bun fmt` runs as the Bun binary itself, with no
 Node in front of it, so `tsv` is its counterpart.
 `tsv` is the engine's own cost, and the fixed baseline the memory ratios are
-taken against. `tsv-npm`'s memory row is its Node launcher (~50 MB), not tsv —
+taken against. `tsv-npm`'s memory row is mostly its Node launcher (~50 MB), not tsv —
 see the memory note under [Benchmark Details](#benchmark-details).
 
 ## Run
@@ -110,7 +111,7 @@ floor every npm-bin row pays).
   - Where one formatter rejects files another formats, they are removed for all of them before each run, and the scenario says so in its header: on Storybook, two test fixtures named `.cjs` and written as ES modules (Oxfmt refuses them); on Continue, three declaration files (one both tools reject, two that Prettier's sort-imports plugin refuses). The preflight line under that header, "all formatters accept the whole corpus; nothing excluded", describes the corpus after the removal. In `bench-js-no-embedded` Oxfmt's ignore patterns are tightened to the JS/TS/JSX/TSX set the other three are scoped to — upstream's also took `.mjs`
   - `pnpm run preflight` runs those checks alone, in a few minutes: the thing to run after upgrading a formatter or moving a corpus pin, which are the only two things that change what a formatter accepts
   - hyperfine runs the formatters in the order listed, never interleaved, so on a machine that throttles, later rows run warmer. The tsv scenarios idle 10 s before each formatter to narrow that drift; tsv runs last in them, so what remains biases against it
-  - Peak RSS is the largest single process in a command's tree, not the sum, so a Node launcher and the native binary it spawns are never added together: Biome's and rsvelte-fmt's rows are their binary without the ~45 MB launcher, and tsv-npm's row _is_ its launcher, whatever tsv uses under it. The single-process rows — Prettier, Oxfmt, `bun-fmt`, `tsv`, and the WASM rows — are whole
+  - Peak RSS is the largest single process in a command's tree, not the sum, so a Node launcher and the native binary it spawns are never added together: Biome's and rsvelte-fmt's rows are their binary without the ~45 MB launcher, and tsv-npm's row is the larger of its Node launcher's peak and tsv's own, since the launcher execs into the binary and a process's peak survives the exec (in practice the launcher's ~50 MB until tsv outgrows it). The single-process rows — Prettier, Oxfmt, `bun-fmt`, `tsv`, and the WASM rows — are whole
   - Memory ratios are taken against a fixed baseline per scenario (tsv where it runs, oxfmt elsewhere), not that run's smallest, so the column stays comparable across regenerations; a ratio below 1 means less than the baseline
   - A memory run that dies from a signal is never averaged in: the scenario aborts on one, as its timed runs do
   - The per-run reset of a git-backed corpus checks every tracked file against the commit by content, not by git's cached stat data: a file rewritten in place at the same size while a reset is under way can leave that data calling it clean, and a plain `git reset --hard` then never restores it

@@ -5,7 +5,7 @@
 // tsv ships as more than one thing: the native binary from the
 // `@fuzdev/tsv-<triple>` platform package (or a local build via `TSV_BIN`); that
 // same binary reached through `@fuzdev/tsv`'s `tsv` bin, a Node dispatcher that
-// spawns it — the way `npx tsv` and most npm installs run it; and
+// execs it (spawns it before Node 26.1) — the way `npx tsv` and most npm installs run it; and
 // `@fuzdev/tsv-wasm`, which runs the same CLI contract, mirrored in JS, over a
 // WASM engine in Node and is the universal fallback on platforms with no
 // prebuilt binary. Same formatter, same output — three very different
