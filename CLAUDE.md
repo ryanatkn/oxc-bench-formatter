@@ -718,6 +718,14 @@ are not comparable to each other. Then rerun `update-readme` locally if the merg
 moved a benched formatter's version. `package.json` conflicts are usually the same
 shape: union this fork's added dep with upstream's bump.
 
+**prettier is pinned exactly, to tsv's canonical prettier.** tsv.fuz.dev requires
+each formatter both benches time (tsv, prettier, biome, oxfmt, rsvelte-fmt) at one
+version, so a bump here goes with the same bump in tsv's `benches/js`. prettier is
+the one tsv holds back on purpose: it is a canonical oracle there, and moving it
+re-baselines tsv's fixtures (tsv's `docs/benchmarks.md` §Canonical baseline is
+coupled). So it moves only when tsv's canonical pin does; the others follow tsv's
+routine bench bumps.
+
 **`results.json` is a consumed interface; the README block is for readers.**
 [tsv.fuz.dev](https://tsv.fuz.dev/docs/benchmarks) renders these numbers on its
 benchmarks page, and its generator reads `results.json`, which `update-readme`
