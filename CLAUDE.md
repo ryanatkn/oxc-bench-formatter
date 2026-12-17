@@ -69,7 +69,10 @@ upstream #223, and takes its formatter upgrades by hand. The commits between
 #223 and #240 are dependency bumps and README regenerations, plus #229's
 vite-plus catalog bump (1.1.0 → 1.5.1, override key `vite@*`) and #230's `vp
 check --no-error-on-unmatched-pattern` hook fix, both taken by hand (vite-plus
-1.1.0's `vp check` can't load oxfmt 0.81's config API). Rebasing onto
+1.1.0's `vp check` can't load oxfmt 0.81's config API). The catalog has since
+moved ahead of upstream's on the same coupling: oxfmt 0.83 imports
+`vite-plus/config`, which 1.5.1 doesn't export, so vite-plus moves with oxfmt
+(1.11.0 pins `oxfmt =0.83.0`). Rebasing onto
 the redesign is planned as its own piece of work: it means porting the tsv rows,
 the Svelte and delivery scenarios, preflight's scope-parity checks and the
 `results.json` tsv.fuz.dev reads. Worth keeping in view for that: upstream's
