@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-14T19:34:55.315Z",
-  "git_commit": "d63f3af",
+  "timestamp": "2026-12-18T02:00:42.955Z",
+  "git_commit": "5987f89",
   "git_dirty": false,
   "machine": {
     "cpu_model": "AMD Ryzen 5 PRO 7530U with Radeon Graphics",
@@ -9,19 +9,19 @@
     "arch": "x86_64"
   },
   "node_startup": {
-    "mean_ms": 19.506,
-    "stddev_ms": 1.06,
+    "mean_ms": 24.357,
+    "stddev_ms": 1.594,
     "runs": 20
   },
   "versions": {
     "prettier": "3.10.2",
-    "@prettier/plugin-oxc": "0.2.4",
+    "@prettier/plugin-oxc": "0.2.5",
     "biome": "2.6.11",
-    "oxfmt": "0.82.0",
+    "oxfmt": "0.83.0",
     "rsvelte-fmt": "0.7.27",
-    "tsv": "0.12.0",
-    "tsv-wasm": "0.12.0",
-    "node": "26.13.0",
+    "tsv": "0.13.0",
+    "tsv-wasm": "0.13.0",
+    "node": "26.15.1",
     "bun": "1.4.5"
   },
   "tsv_binary": {
@@ -84,155 +84,155 @@
       "timings": [
         {
           "name": "prettier",
-          "mean_ms": 692.799,
-          "stddev_ms": 8.698,
-          "min_ms": 676.634,
-          "max_ms": 707.702,
-          "user_ms": 1315.265,
-          "system_ms": 130.548
+          "mean_ms": 701.078,
+          "stddev_ms": 8.861,
+          "min_ms": 688.735,
+          "max_ms": 716.439,
+          "user_ms": 1327.251,
+          "system_ms": 140.109
         },
         {
           "name": "prettier+oxc-parser",
-          "mean_ms": 491.436,
-          "stddev_ms": 5.043,
-          "min_ms": 479.808,
-          "max_ms": 498.446,
-          "user_ms": 742.347,
-          "system_ms": 86.038
+          "mean_ms": 496.31,
+          "stddev_ms": 5.563,
+          "min_ms": 488.39,
+          "max_ms": 510.313,
+          "user_ms": 738.286,
+          "system_ms": 95.598
         },
         {
           "name": "biome",
-          "mean_ms": 85.066,
-          "stddev_ms": 1.021,
-          "min_ms": 82.49,
-          "max_ms": 86.341,
-          "user_ms": 56.413,
-          "system_ms": 36.705
+          "mean_ms": 85.824,
+          "stddev_ms": 1.369,
+          "min_ms": 84.139,
+          "max_ms": 90.016,
+          "user_ms": 57.02,
+          "system_ms": 36.66
         },
         {
           "name": "oxfmt",
-          "mean_ms": 57.798,
-          "stddev_ms": 1.73,
-          "min_ms": 53.859,
-          "max_ms": 61.03,
-          "user_ms": 38.075,
-          "system_ms": 48.537
+          "mean_ms": 59.084,
+          "stddev_ms": 1.254,
+          "min_ms": 55.279,
+          "max_ms": 60.804,
+          "user_ms": 42.261,
+          "system_ms": 44.513
         },
         {
           "name": "bun-fmt",
-          "mean_ms": 15.205,
-          "stddev_ms": 0.37,
-          "min_ms": 14.569,
-          "max_ms": 15.894,
-          "user_ms": 7.658,
-          "system_ms": 7.568
+          "mean_ms": 15.213,
+          "stddev_ms": 0.412,
+          "min_ms": 14.618,
+          "max_ms": 16.524,
+          "user_ms": 6.855,
+          "system_ms": 8.329
         },
         {
           "name": "tsv-npm",
-          "mean_ms": 36.662,
-          "stddev_ms": 1.053,
-          "min_ms": 35.09,
-          "max_ms": 38.941,
-          "user_ms": 22.923,
-          "system_ms": 15.69
+          "mean_ms": 37.369,
+          "stddev_ms": 1.06,
+          "min_ms": 36.07,
+          "max_ms": 40.172,
+          "user_ms": 21.301,
+          "system_ms": 18.21
         },
         {
           "name": "tsv",
-          "mean_ms": 12.658,
-          "stddev_ms": 0.326,
-          "min_ms": 12.165,
-          "max_ms": 13.475,
-          "user_ms": 7.932,
-          "system_ms": 4.66
+          "mean_ms": 12.316,
+          "stddev_ms": 0.158,
+          "min_ms": 12.115,
+          "max_ms": 12.62,
+          "user_ms": 5.713,
+          "system_ms": 6.589
         }
       ],
       "fastest": "tsv",
       "speedups": [
         {
           "name": "bun-fmt",
-          "ratio": 1.2012,
-          "ratio_stddev": 0.0426
+          "ratio": 1.2353,
+          "ratio_stddev": 0.037
         },
         {
           "name": "tsv-npm",
-          "ratio": 2.8964,
-          "ratio_stddev": 0.1117
+          "ratio": 3.0342,
+          "ratio_stddev": 0.0945
         },
         {
           "name": "oxfmt",
-          "ratio": 4.5662,
-          "ratio_stddev": 0.1802
+          "ratio": 4.7974,
+          "ratio_stddev": 0.1191
         },
         {
           "name": "biome",
-          "ratio": 6.7204,
-          "ratio_stddev": 0.1908
+          "ratio": 6.9687,
+          "ratio_stddev": 0.1428
         },
         {
           "name": "prettier+oxc-parser",
-          "ratio": 38.8244,
-          "ratio_stddev": 1.0754
+          "ratio": 40.2988,
+          "ratio_stddev": 0.6876
         },
         {
           "name": "prettier",
-          "ratio": 54.7325,
-          "ratio_stddev": 1.5668
+          "ratio": 56.9253,
+          "ratio_stddev": 1.0265
         }
       ],
       "memory": [
         {
           "name": "prettier",
-          "mean_mb": 236.365,
-          "min_mb": 221.473,
-          "max_mb": 251.188,
-          "ratio": 19.478,
-          "ratio_stddev": 0.8023
+          "mean_mb": 242.609,
+          "min_mb": 233.539,
+          "max_mb": 249.785,
+          "ratio": 19.6287,
+          "ratio_stddev": 0.4558
         },
         {
           "name": "prettier+oxc-parser",
-          "mean_mb": 179.959,
-          "min_mb": 178.383,
-          "max_mb": 180.973,
-          "ratio": 14.8298,
-          "ratio_stddev": 0.1238
+          "mean_mb": 182.504,
+          "min_mb": 181.063,
+          "max_mb": 183.813,
+          "ratio": 14.7657,
+          "ratio_stddev": 0.1401
         },
         {
           "name": "biome",
-          "mean_mb": 102.178,
-          "min_mb": 99.285,
-          "max_mb": 103.805,
-          "ratio": 8.4201,
-          "ratio_stddev": 0.1291
+          "mean_mb": 103.339,
+          "min_mb": 100.934,
+          "max_mb": 105.781,
+          "ratio": 8.3608,
+          "ratio_stddev": 0.1042
         },
         {
           "name": "oxfmt",
-          "mean_mb": 102.478,
-          "min_mb": 102.297,
-          "max_mb": 102.707,
-          "ratio": 8.4449,
-          "ratio_stddev": 0.0643
+          "mean_mb": 107.465,
+          "min_mb": 107.145,
+          "max_mb": 107.988,
+          "ratio": 8.6946,
+          "ratio_stddev": 0.0763
         },
         {
           "name": "bun-fmt",
-          "mean_mb": 25.187,
-          "min_mb": 24.922,
-          "max_mb": 25.383,
-          "ratio": 2.0756,
-          "ratio_stddev": 0.0185
+          "mean_mb": 25.183,
+          "min_mb": 24.816,
+          "max_mb": 25.402,
+          "ratio": 2.0375,
+          "ratio_stddev": 0.0214
         },
         {
           "name": "tsv-npm",
-          "mean_mb": 48.151,
-          "min_mb": 47.906,
-          "max_mb": 48.32,
-          "ratio": 3.968,
-          "ratio_stddev": 0.0318
+          "mean_mb": 49.977,
+          "min_mb": 49.535,
+          "max_mb": 50.359,
+          "ratio": 4.0435,
+          "ratio_stddev": 0.0381
         },
         {
           "name": "tsv",
-          "mean_mb": 12.135,
-          "min_mb": 11.926,
-          "max_mb": 12.32
+          "mean_mb": 12.36,
+          "min_mb": 12.102,
+          "max_mb": 12.531
         }
       ],
       "files": 1
@@ -273,89 +273,89 @@
       "timings": [
         {
           "name": "prettier",
-          "mean_ms": 10893.696,
-          "stddev_ms": 70.564,
-          "min_ms": 10795.101,
-          "max_ms": 10989.289,
-          "user_ms": 19117.868,
-          "system_ms": 673.187
+          "mean_ms": 11524.885,
+          "stddev_ms": 137.502,
+          "min_ms": 11333.298,
+          "max_ms": 11725.862,
+          "user_ms": 19817.346,
+          "system_ms": 682.073
         },
         {
           "name": "prettier+oxc-parser",
-          "mean_ms": 8778.103,
-          "stddev_ms": 65.311,
-          "min_ms": 8685.201,
-          "max_ms": 8895.198,
-          "user_ms": 11907.973,
-          "system_ms": 494.366
+          "mean_ms": 9225.987,
+          "stddev_ms": 67.886,
+          "min_ms": 9078.99,
+          "max_ms": 9307.988,
+          "user_ms": 12875.125,
+          "system_ms": 539.419
         },
         {
           "name": "biome",
-          "mean_ms": 247.433,
-          "stddev_ms": 3.154,
-          "min_ms": 241.739,
-          "max_ms": 252.271,
-          "user_ms": 1897.28,
-          "system_ms": 287.981
+          "mean_ms": 251.096,
+          "stddev_ms": 3.879,
+          "min_ms": 243.613,
+          "max_ms": 257.506,
+          "user_ms": 1899.354,
+          "system_ms": 298.892
         },
         {
           "name": "oxfmt",
-          "mean_ms": 121.067,
-          "stddev_ms": 2.095,
-          "min_ms": 116.889,
-          "max_ms": 123.132,
-          "user_ms": 582.888,
-          "system_ms": 297.293
+          "mean_ms": 123.125,
+          "stddev_ms": 1.935,
+          "min_ms": 121.28,
+          "max_ms": 127.092,
+          "user_ms": 616.461,
+          "system_ms": 273.021
         }
       ],
       "fastest": "oxfmt",
       "speedups": [
         {
           "name": "biome",
-          "ratio": 2.0438,
-          "ratio_stddev": 0.0439
+          "ratio": 2.0394,
+          "ratio_stddev": 0.0449
         },
         {
           "name": "prettier+oxc-parser",
-          "ratio": 72.506,
-          "ratio_stddev": 1.3657
+          "ratio": 74.9319,
+          "ratio_stddev": 1.3002
         },
         {
           "name": "prettier",
-          "ratio": 89.9805,
-          "ratio_stddev": 1.6625
+          "ratio": 93.6032,
+          "ratio_stddev": 1.8469
         }
       ],
       "memory": [
         {
           "name": "prettier",
-          "mean_mb": 422.992,
-          "min_mb": 400.68,
-          "max_mb": 462.07,
-          "ratio": 2.1295,
-          "ratio_stddev": 0.1202
+          "mean_mb": 400.652,
+          "min_mb": 376.41,
+          "max_mb": 438.75,
+          "ratio": 2.0101,
+          "ratio_stddev": 0.1114
         },
         {
           "name": "prettier+oxc-parser",
-          "mean_mb": 268.611,
-          "min_mb": 251.859,
-          "max_mb": 280.02,
-          "ratio": 1.3523,
-          "ratio_stddev": 0.0597
+          "mean_mb": 265.857,
+          "min_mb": 250.699,
+          "max_mb": 285.32,
+          "ratio": 1.3338,
+          "ratio_stddev": 0.0652
         },
         {
           "name": "biome",
-          "mean_mb": 205.105,
-          "min_mb": 199.984,
-          "max_mb": 210.129,
-          "ratio": 1.0326,
-          "ratio_stddev": 0.0238
+          "mean_mb": 204.415,
+          "min_mb": 200.164,
+          "max_mb": 208.215,
+          "ratio": 1.0256,
+          "ratio_stddev": 0.0253
         },
         {
           "name": "oxfmt",
-          "mean_mb": 198.634,
-          "min_mb": 193.426,
-          "max_mb": 203.043
+          "mean_mb": 199.318,
+          "min_mb": 191.688,
+          "max_mb": 202.781
         }
       ],
       "files": 2329
@@ -384,45 +384,45 @@
       "timings": [
         {
           "name": "prettier+oxc-parser",
-          "mean_ms": 31440.592,
-          "stddev_ms": 187.63,
-          "min_ms": 31277.933,
-          "max_ms": 31645.863,
-          "user_ms": 40660.652,
-          "system_ms": 1840.42
+          "mean_ms": 32629.04,
+          "stddev_ms": 175.145,
+          "min_ms": 32439.425,
+          "max_ms": 32784.762,
+          "user_ms": 42895.305,
+          "system_ms": 1914.189
         },
         {
           "name": "oxfmt",
-          "mean_ms": 2134.162,
-          "stddev_ms": 32.808,
-          "min_ms": 2098.062,
-          "max_ms": 2162.16,
-          "user_ms": 19856.007,
-          "system_ms": 1836.775
+          "mean_ms": 2126.253,
+          "stddev_ms": 43.962,
+          "min_ms": 2088.54,
+          "max_ms": 2174.536,
+          "user_ms": 19806.445,
+          "system_ms": 1832.113
         }
       ],
       "fastest": "oxfmt",
       "speedups": [
         {
           "name": "prettier+oxc-parser",
-          "ratio": 14.7321,
-          "ratio_stddev": 0.2429
+          "ratio": 15.3458,
+          "ratio_stddev": 0.3278
         }
       ],
       "memory": [
         {
           "name": "prettier+oxc-parser",
-          "mean_mb": 1269.243,
-          "min_mb": 1267.563,
-          "max_mb": 1270.824,
-          "ratio": 0.8426,
-          "ratio_stddev": 0.016
+          "mean_mb": 1306.758,
+          "min_mb": 1306.492,
+          "max_mb": 1307.012,
+          "ratio": 0.8571,
+          "ratio_stddev": 0.012
         },
         {
           "name": "oxfmt",
-          "mean_mb": 1506.339,
-          "min_mb": 1473.469,
-          "max_mb": 1524.996
+          "mean_mb": 1524.704,
+          "min_mb": 1500.813,
+          "max_mb": 1541.809
         }
       ],
       "files": 5615
@@ -451,45 +451,45 @@
       "timings": [
         {
           "name": "prettier+oxc-parser",
-          "mean_ms": 23469.478,
-          "stddev_ms": 167.945,
-          "min_ms": 23275.592,
-          "max_ms": 23569.867,
-          "user_ms": 32067.429,
-          "system_ms": 1461.299
+          "mean_ms": 24428.451,
+          "stddev_ms": 98.772,
+          "min_ms": 24317.511,
+          "max_ms": 24506.839,
+          "user_ms": 33500.215,
+          "system_ms": 1510.566
         },
         {
           "name": "oxfmt",
-          "mean_ms": 2186.417,
-          "stddev_ms": 21.35,
-          "min_ms": 2162.483,
-          "max_ms": 2203.505,
-          "user_ms": 19209.35,
-          "system_ms": 1927.929
+          "mean_ms": 2177.261,
+          "stddev_ms": 61.11,
+          "min_ms": 2109.457,
+          "max_ms": 2228.084,
+          "user_ms": 19479.71,
+          "system_ms": 1862.837
         }
       ],
       "fastest": "oxfmt",
       "speedups": [
         {
           "name": "prettier+oxc-parser",
-          "ratio": 10.7342,
-          "ratio_stddev": 0.13
+          "ratio": 11.2198,
+          "ratio_stddev": 0.3182
         }
       ],
       "memory": [
         {
           "name": "prettier+oxc-parser",
-          "mean_mb": 665.348,
-          "min_mb": 623.227,
-          "max_mb": 694.398,
-          "ratio": 0.3469,
-          "ratio_stddev": 0.0245
+          "mean_mb": 575.474,
+          "min_mb": 556.266,
+          "max_mb": 594.895,
+          "ratio": 0.2986,
+          "ratio_stddev": 0.0148
         },
         {
           "name": "oxfmt",
-          "mean_mb": 1917.918,
-          "min_mb": 1838.785,
-          "max_mb": 2002.137
+          "mean_mb": 1927.54,
+          "min_mb": 1848.441,
+          "max_mb": 1983.246
         }
       ],
       "files": 2312
@@ -549,155 +549,155 @@
       "timings": [
         {
           "name": "prettier",
-          "mean_ms": 7938.558,
-          "stddev_ms": 36.467,
-          "min_ms": 7884.705,
-          "max_ms": 8009.149,
-          "user_ms": 13755.1,
-          "system_ms": 544.764
+          "mean_ms": 8393.925,
+          "stddev_ms": 99.988,
+          "min_ms": 8164.324,
+          "max_ms": 8550.684,
+          "user_ms": 14532.962,
+          "system_ms": 524.189
         },
         {
           "name": "prettier+oxc-parser",
-          "mean_ms": 6417.772,
-          "stddev_ms": 65.402,
-          "min_ms": 6306.484,
-          "max_ms": 6491.173,
-          "user_ms": 8793.153,
-          "system_ms": 430.359
+          "mean_ms": 6542.055,
+          "stddev_ms": 147.832,
+          "min_ms": 6305.916,
+          "max_ms": 6687.196,
+          "user_ms": 9033.263,
+          "system_ms": 420.222
         },
         {
           "name": "biome",
-          "mean_ms": 194.404,
-          "stddev_ms": 2.362,
-          "min_ms": 190.426,
-          "max_ms": 198.809,
-          "user_ms": 1309.927,
-          "system_ms": 211.936
+          "mean_ms": 193.538,
+          "stddev_ms": 3.373,
+          "min_ms": 186.297,
+          "max_ms": 197.512,
+          "user_ms": 1286.522,
+          "system_ms": 238.664
         },
         {
           "name": "oxfmt",
-          "mean_ms": 102.176,
-          "stddev_ms": 3.482,
-          "min_ms": 96.062,
-          "max_ms": 107.024,
-          "user_ms": 407.907,
-          "system_ms": 238.434
+          "mean_ms": 103.502,
+          "stddev_ms": 1.583,
+          "min_ms": 101.083,
+          "max_ms": 106.144,
+          "user_ms": 406.17,
+          "system_ms": 241.113
         },
         {
           "name": "bun-fmt",
-          "mean_ms": 64.787,
-          "stddev_ms": 0.361,
-          "min_ms": 64.36,
-          "max_ms": 65.603,
-          "user_ms": 294.28,
-          "system_ms": 312.739
+          "mean_ms": 64.973,
+          "stddev_ms": 0.72,
+          "min_ms": 64.058,
+          "max_ms": 66.259,
+          "user_ms": 308.231,
+          "system_ms": 304.235
         },
         {
           "name": "tsv-npm",
-          "mean_ms": 58.81,
-          "stddev_ms": 1.042,
-          "min_ms": 57.518,
-          "max_ms": 60.37,
-          "user_ms": 184.182,
-          "system_ms": 125.559
+          "mean_ms": 60.221,
+          "stddev_ms": 0.968,
+          "min_ms": 58.872,
+          "max_ms": 61.918,
+          "user_ms": 198.15,
+          "system_ms": 120.955
         },
         {
           "name": "tsv",
-          "mean_ms": 34.271,
-          "stddev_ms": 0.434,
-          "min_ms": 33.701,
-          "max_ms": 35.327,
-          "user_ms": 173.186,
-          "system_ms": 114.416
+          "mean_ms": 34.366,
+          "stddev_ms": 0.408,
+          "min_ms": 33.889,
+          "max_ms": 35.107,
+          "user_ms": 171.803,
+          "system_ms": 116.015
         }
       ],
       "fastest": "tsv",
       "speedups": [
         {
           "name": "tsv-npm",
-          "ratio": 1.716,
-          "ratio_stddev": 0.0374
+          "ratio": 1.7523,
+          "ratio_stddev": 0.035
         },
         {
           "name": "bun-fmt",
-          "ratio": 1.8904,
-          "ratio_stddev": 0.0261
+          "ratio": 1.8906,
+          "ratio_stddev": 0.0307
         },
         {
           "name": "oxfmt",
-          "ratio": 2.9814,
-          "ratio_stddev": 0.1084
+          "ratio": 3.0118,
+          "ratio_stddev": 0.0583
         },
         {
           "name": "biome",
-          "ratio": 5.6726,
-          "ratio_stddev": 0.0995
+          "ratio": 5.6317,
+          "ratio_stddev": 0.1187
         },
         {
           "name": "prettier+oxc-parser",
-          "ratio": 187.2662,
-          "ratio_stddev": 3.0423
+          "ratio": 190.3649,
+          "ratio_stddev": 4.8586
         },
         {
           "name": "prettier",
-          "ratio": 231.6417,
-          "ratio_stddev": 3.1179
+          "ratio": 244.2519,
+          "ratio_stddev": 4.1064
         }
       ],
       "memory": [
         {
           "name": "prettier",
-          "mean_mb": 406.14,
-          "min_mb": 356.57,
-          "max_mb": 527.578,
-          "ratio": 21.7451,
-          "ratio_stddev": 2.5522
+          "mean_mb": 384.107,
+          "min_mb": 336.902,
+          "max_mb": 423.301,
+          "ratio": 20.3939,
+          "ratio_stddev": 1.4296
         },
         {
           "name": "prettier+oxc-parser",
-          "mean_mb": 259.594,
-          "min_mb": 246.641,
-          "max_mb": 286.172,
-          "ratio": 13.8989,
-          "ratio_stddev": 0.8746
+          "mean_mb": 270.87,
+          "min_mb": 250.875,
+          "max_mb": 311.141,
+          "ratio": 14.3817,
+          "ratio_stddev": 1.0585
         },
         {
           "name": "biome",
-          "mean_mb": 161.198,
-          "min_mb": 154.141,
-          "max_mb": 163.984,
-          "ratio": 8.6307,
-          "ratio_stddev": 0.2246
+          "mean_mb": 159.8,
+          "min_mb": 157.434,
+          "max_mb": 164.254,
+          "ratio": 8.4845,
+          "ratio_stddev": 0.2581
         },
         {
           "name": "oxfmt",
-          "mean_mb": 193.297,
-          "min_mb": 187.836,
-          "max_mb": 197.945,
-          "ratio": 10.3493,
-          "ratio_stddev": 0.2759
+          "mean_mb": 192.331,
+          "min_mb": 185.578,
+          "max_mb": 202.801,
+          "ratio": 10.2117,
+          "ratio_stddev": 0.3807
         },
         {
           "name": "bun-fmt",
-          "mean_mb": 50.358,
-          "min_mb": 49.973,
-          "max_mb": 50.691,
-          "ratio": 2.6962,
-          "ratio_stddev": 0.0502
+          "mean_mb": 50.417,
+          "min_mb": 50.168,
+          "max_mb": 50.688,
+          "ratio": 2.6769,
+          "ratio_stddev": 0.0751
         },
         {
           "name": "tsv-npm",
-          "mean_mb": 48.138,
-          "min_mb": 47.934,
-          "max_mb": 48.309,
-          "ratio": 2.5773,
-          "ratio_stddev": 0.0474
+          "mean_mb": 49.911,
+          "min_mb": 48.59,
+          "max_mb": 50.25,
+          "ratio": 2.65,
+          "ratio_stddev": 0.0782
         },
         {
           "name": "tsv",
-          "mean_mb": 18.677,
-          "min_mb": 18.262,
-          "max_mb": 19.453
+          "mean_mb": 18.834,
+          "min_mb": 17.785,
+          "max_mb": 19.469
         }
       ],
       "files": 1648
@@ -739,89 +739,89 @@
       "timings": [
         {
           "name": "rsvelte-fmt",
-          "mean_ms": 162.152,
-          "stddev_ms": 4.998,
-          "min_ms": 155.395,
-          "max_ms": 174.398,
-          "user_ms": 603.452,
-          "system_ms": 659.301
+          "mean_ms": 161.183,
+          "stddev_ms": 2.798,
+          "min_ms": 155.686,
+          "max_ms": 165.771,
+          "user_ms": 585.888,
+          "system_ms": 657.969
         },
         {
           "name": "bun-fmt",
-          "mean_ms": 60.05,
-          "stddev_ms": 0.324,
-          "min_ms": 59.398,
-          "max_ms": 60.537,
-          "user_ms": 394.6,
-          "system_ms": 187.174
+          "mean_ms": 59.876,
+          "stddev_ms": 0.516,
+          "min_ms": 58.944,
+          "max_ms": 60.625,
+          "user_ms": 404.713,
+          "system_ms": 173.011
         },
         {
           "name": "tsv-npm",
-          "mean_ms": 45.876,
-          "stddev_ms": 1.01,
-          "min_ms": 44.514,
-          "max_ms": 47.676,
-          "user_ms": 118.007,
-          "system_ms": 82.583
+          "mean_ms": 46.148,
+          "stddev_ms": 1.019,
+          "min_ms": 45.265,
+          "max_ms": 48.106,
+          "user_ms": 119.747,
+          "system_ms": 81.603
         },
         {
           "name": "tsv",
-          "mean_ms": 21.104,
-          "stddev_ms": 0.426,
-          "min_ms": 20.597,
-          "max_ms": 22.029,
-          "user_ms": 101.229,
-          "system_ms": 72.153
+          "mean_ms": 21.325,
+          "stddev_ms": 0.438,
+          "min_ms": 20.68,
+          "max_ms": 22.195,
+          "user_ms": 99.841,
+          "system_ms": 74.032
         }
       ],
       "fastest": "tsv",
       "speedups": [
         {
           "name": "tsv-npm",
-          "ratio": 2.1737,
-          "ratio_stddev": 0.0649
+          "ratio": 2.1641,
+          "ratio_stddev": 0.0652
         },
         {
           "name": "bun-fmt",
-          "ratio": 2.8454,
-          "ratio_stddev": 0.0594
+          "ratio": 2.8078,
+          "ratio_stddev": 0.0625
         },
         {
           "name": "rsvelte-fmt",
-          "ratio": 7.6833,
-          "ratio_stddev": 0.2831
+          "ratio": 7.5585,
+          "ratio_stddev": 0.2032
         }
       ],
       "memory": [
         {
           "name": "rsvelte-fmt",
-          "mean_mb": 130.982,
-          "min_mb": 122.102,
-          "max_mb": 141.969,
-          "ratio": 10.1993,
-          "ratio_stddev": 0.4354
+          "mean_mb": 137.686,
+          "min_mb": 121.988,
+          "max_mb": 152.094,
+          "ratio": 10.6895,
+          "ratio_stddev": 0.8095
         },
         {
           "name": "bun-fmt",
-          "mean_mb": 52.529,
-          "min_mb": 51.984,
-          "max_mb": 53.043,
-          "ratio": 4.0903,
-          "ratio_stddev": 0.0661
+          "mean_mb": 52.419,
+          "min_mb": 51.941,
+          "max_mb": 52.883,
+          "ratio": 4.0697,
+          "ratio_stddev": 0.068
         },
         {
           "name": "tsv-npm",
-          "mean_mb": 48.162,
-          "min_mb": 48.086,
-          "max_mb": 48.332,
-          "ratio": 3.7503,
-          "ratio_stddev": 0.0569
+          "mean_mb": 50.093,
+          "min_mb": 49.898,
+          "max_mb": 50.371,
+          "ratio": 3.8891,
+          "ratio_stddev": 0.0616
         },
         {
           "name": "tsv",
-          "mean_mb": 12.842,
-          "min_mb": 12.613,
-          "max_mb": 13.141
+          "mean_mb": 12.88,
+          "min_mb": 12.543,
+          "max_mb": 13.18
         }
       ],
       "files": 1150
@@ -869,111 +869,111 @@
       "timings": [
         {
           "name": "tsv-wasm-bun",
-          "mean_ms": 93.146,
-          "stddev_ms": 2.854,
-          "min_ms": 88.71,
-          "max_ms": 100.987,
-          "user_ms": 418.484,
-          "system_ms": 66.594
+          "mean_ms": 91.339,
+          "stddev_ms": 2.692,
+          "min_ms": 87.616,
+          "max_ms": 99.524,
+          "user_ms": 406.314,
+          "system_ms": 74.861
         },
         {
           "name": "tsv-wasm",
-          "mean_ms": 170.444,
-          "stddev_ms": 3.478,
-          "min_ms": 166.989,
-          "max_ms": 179.035,
-          "user_ms": 369.006,
-          "system_ms": 51.984
+          "mean_ms": 173.229,
+          "stddev_ms": 2.402,
+          "min_ms": 168.489,
+          "max_ms": 177.184,
+          "user_ms": 362.914,
+          "system_ms": 65.187
         },
         {
           "name": "tsv-npm",
-          "mean_ms": 36.683,
-          "stddev_ms": 0.591,
-          "min_ms": 35.685,
-          "max_ms": 37.697,
-          "user_ms": 22.872,
-          "system_ms": 15.821
+          "mean_ms": 37.532,
+          "stddev_ms": 1.037,
+          "min_ms": 36.117,
+          "max_ms": 39.965,
+          "user_ms": 23.623,
+          "system_ms": 16.046
         },
         {
           "name": "tsv-npm-bun",
-          "mean_ms": 20.836,
-          "stddev_ms": 0.357,
-          "min_ms": 20.022,
-          "max_ms": 21.523,
-          "user_ms": 9.214,
-          "system_ms": 11.894
+          "mean_ms": 20.542,
+          "stddev_ms": 0.335,
+          "min_ms": 19.912,
+          "max_ms": 21.18,
+          "user_ms": 10.435,
+          "system_ms": 10.377
         },
         {
           "name": "tsv",
-          "mean_ms": 12.68,
-          "stddev_ms": 0.337,
-          "min_ms": 12.269,
-          "max_ms": 13.722,
-          "user_ms": 7.872,
-          "system_ms": 4.79
+          "mean_ms": 12.546,
+          "stddev_ms": 0.354,
+          "min_ms": 11.933,
+          "max_ms": 13.162,
+          "user_ms": 7.72,
+          "system_ms": 4.755
         }
       ],
       "fastest": "tsv",
       "speedups": [
         {
           "name": "tsv-npm-bun",
-          "ratio": 1.6433,
-          "ratio_stddev": 0.0519
+          "ratio": 1.6373,
+          "ratio_stddev": 0.0534
         },
         {
           "name": "tsv-npm",
-          "ratio": 2.8931,
-          "ratio_stddev": 0.0899
+          "ratio": 2.9915,
+          "ratio_stddev": 0.1182
         },
         {
           "name": "tsv-wasm-bun",
-          "ratio": 7.3461,
-          "ratio_stddev": 0.2979
+          "ratio": 7.2802,
+          "ratio_stddev": 0.2971
         },
         {
           "name": "tsv-wasm",
-          "ratio": 13.4424,
-          "ratio_stddev": 0.4502
+          "ratio": 13.8073,
+          "ratio_stddev": 0.4343
         }
       ],
       "memory": [
         {
           "name": "tsv-wasm-bun",
-          "mean_mb": 130.753,
-          "min_mb": 124.801,
-          "max_mb": 136,
-          "ratio": 10.6481,
-          "ratio_stddev": 0.2266
+          "mean_mb": 131.201,
+          "min_mb": 122.922,
+          "max_mb": 137.84,
+          "ratio": 10.5954,
+          "ratio_stddev": 0.2833
         },
         {
           "name": "tsv-wasm",
-          "mean_mb": 125.409,
-          "min_mb": 121.492,
-          "max_mb": 127.73,
-          "ratio": 10.2129,
-          "ratio_stddev": 0.1738
+          "mean_mb": 122.691,
+          "min_mb": 118.613,
+          "max_mb": 126.848,
+          "ratio": 9.9081,
+          "ratio_stddev": 0.2102
         },
         {
           "name": "tsv-npm",
-          "mean_mb": 48.093,
-          "min_mb": 45.969,
-          "max_mb": 48.398,
-          "ratio": 3.9165,
-          "ratio_stddev": 0.0558
+          "mean_mb": 49.974,
+          "min_mb": 47.895,
+          "max_mb": 50.504,
+          "ratio": 4.0358,
+          "ratio_stddev": 0.0587
         },
         {
           "name": "tsv-npm-bun",
-          "mean_mb": 28.719,
+          "mean_mb": 28.726,
           "min_mb": 28.465,
-          "max_mb": 28.934,
-          "ratio": 2.3388,
-          "ratio_stddev": 0.0248
+          "max_mb": 28.902,
+          "ratio": 2.3198,
+          "ratio_stddev": 0.0247
         },
         {
           "name": "tsv",
-          "mean_mb": 12.279,
-          "min_mb": 11.973,
-          "max_mb": 12.434
+          "mean_mb": 12.383,
+          "min_mb": 12.137,
+          "max_mb": 12.563
         }
       ],
       "files": 1

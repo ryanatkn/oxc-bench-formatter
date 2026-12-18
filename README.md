@@ -121,13 +121,13 @@ floor every npm-bin row pays).
 ## Versions
 
 - **Prettier**: 3.10.2
-- **@prettier/plugin-oxc**: 0.2.4
+- **@prettier/plugin-oxc**: 0.2.5
 - **Biome**: 2.6.11
-- **Oxfmt**: 0.82.0
+- **Oxfmt**: 0.83.0
 - **rsvelte-fmt**: 0.7.27
-- **tsv**: 0.12.0 (@fuzdev/tsv-linux-x64-gnu)
-- **tsv-wasm**: 0.12.0
-- **Node**: 26.13.0
+- **tsv**: 0.13.0 (@fuzdev/tsv-linux-x64-gnu)
+- **tsv-wasm**: 0.13.0
+- **Node**: 26.15.1
 - **Bun**: 1.4.5
 
 _Measured on: AMD Ryzen 5 PRO 7530U with Radeon Graphics · 12 threads · linux x86_64 — the ratios below depend on the core count._
@@ -157,50 +157,50 @@ Preflight (per-formatter parse check):
   tsv: clean (1 file, 1 would change)
   → all formatters accept the whole corpus; nothing excluded
 Benchmark 1: prettier
-  Time (mean ± σ):     692.8 ms ±   8.7 ms    [User: 1315.3 ms, System: 130.5 ms]
-  Range (min … max):   676.6 ms … 707.7 ms    20 runs
+  Time (mean ± σ):     701.1 ms ±   8.9 ms    [User: 1327.3 ms, System: 140.1 ms]
+  Range (min … max):   688.7 ms … 716.4 ms    20 runs
 
 Benchmark 2: prettier+oxc-parser
-  Time (mean ± σ):     491.4 ms ±   5.0 ms    [User: 742.3 ms, System: 86.0 ms]
-  Range (min … max):   479.8 ms … 498.4 ms    20 runs
+  Time (mean ± σ):     496.3 ms ±   5.6 ms    [User: 738.3 ms, System: 95.6 ms]
+  Range (min … max):   488.4 ms … 510.3 ms    20 runs
 
 Benchmark 3: biome
-  Time (mean ± σ):      85.1 ms ±   1.0 ms    [User: 56.4 ms, System: 36.7 ms]
-  Range (min … max):    82.5 ms …  86.3 ms    20 runs
+  Time (mean ± σ):      85.8 ms ±   1.4 ms    [User: 57.0 ms, System: 36.7 ms]
+  Range (min … max):    84.1 ms …  90.0 ms    20 runs
 
 Benchmark 4: oxfmt
-  Time (mean ± σ):      57.8 ms ±   1.7 ms    [User: 38.1 ms, System: 48.5 ms]
-  Range (min … max):    53.9 ms …  61.0 ms    20 runs
+  Time (mean ± σ):      59.1 ms ±   1.3 ms    [User: 42.3 ms, System: 44.5 ms]
+  Range (min … max):    55.3 ms …  60.8 ms    20 runs
 
 Benchmark 5: bun-fmt
-  Time (mean ± σ):      15.2 ms ±   0.4 ms    [User: 7.7 ms, System: 7.6 ms]
-  Range (min … max):    14.6 ms …  15.9 ms    20 runs
+  Time (mean ± σ):      15.2 ms ±   0.4 ms    [User: 6.9 ms, System: 8.3 ms]
+  Range (min … max):    14.6 ms …  16.5 ms    20 runs
 
 Benchmark 6: tsv-npm
-  Time (mean ± σ):      36.7 ms ±   1.1 ms    [User: 22.9 ms, System: 15.7 ms]
-  Range (min … max):    35.1 ms …  38.9 ms    20 runs
+  Time (mean ± σ):      37.4 ms ±   1.1 ms    [User: 21.3 ms, System: 18.2 ms]
+  Range (min … max):    36.1 ms …  40.2 ms    20 runs
 
 Benchmark 7: tsv
-  Time (mean ± σ):      12.7 ms ±   0.3 ms    [User: 7.9 ms, System: 4.7 ms]
-  Range (min … max):    12.2 ms …  13.5 ms    20 runs
+  Time (mean ± σ):      12.3 ms ±   0.2 ms    [User: 5.7 ms, System: 6.6 ms]
+  Range (min … max):    12.1 ms …  12.6 ms    20 runs
 
 Summary
   tsv ran
-    1.20 ± 0.04 times faster than bun-fmt
-    2.90 ± 0.11 times faster than tsv-npm
-    4.57 ± 0.18 times faster than oxfmt
-    6.72 ± 0.19 times faster than biome
-   38.82 ± 1.08 times faster than prettier+oxc-parser
-   54.73 ± 1.57 times faster than prettier
+    1.24 ± 0.04 times faster than bun-fmt
+    3.03 ± 0.09 times faster than tsv-npm
+    4.80 ± 0.12 times faster than oxfmt
+    6.97 ± 0.14 times faster than biome
+   40.30 ± 0.69 times faster than prettier+oxc-parser
+   56.93 ± 1.03 times faster than prettier
 
 Memory Usage:
-  prettier: 236.4 MB (min: 221.5 MB, max: 251.2 MB, 19.48 ± 0.80 times more than tsv)
-  prettier+oxc-parser: 180.0 MB (min: 178.4 MB, max: 181.0 MB, 14.83 ± 0.12 times more than tsv)
-  biome: 102.2 MB (min: 99.3 MB, max: 103.8 MB, 8.42 ± 0.13 times more than tsv)
-  oxfmt: 102.5 MB (min: 102.3 MB, max: 102.7 MB, 8.44 ± 0.06 times more than tsv)
-  bun-fmt: 25.2 MB (min: 24.9 MB, max: 25.4 MB, 2.08 ± 0.02 times more than tsv)
-  tsv-npm: 48.2 MB (min: 47.9 MB, max: 48.3 MB, 3.97 ± 0.03 times more than tsv)
-  tsv: 12.1 MB (min: 11.9 MB, max: 12.3 MB)
+  prettier: 242.6 MB (min: 233.5 MB, max: 249.8 MB, 19.63 ± 0.46 times more than tsv)
+  prettier+oxc-parser: 182.5 MB (min: 181.1 MB, max: 183.8 MB, 14.77 ± 0.14 times more than tsv)
+  biome: 103.3 MB (min: 100.9 MB, max: 105.8 MB, 8.36 ± 0.10 times more than tsv)
+  oxfmt: 107.5 MB (min: 107.1 MB, max: 108.0 MB, 8.69 ± 0.08 times more than tsv)
+  bun-fmt: 25.2 MB (min: 24.8 MB, max: 25.4 MB, 2.04 ± 0.02 times more than tsv)
+  tsv-npm: 50.0 MB (min: 49.5 MB, max: 50.4 MB, 4.04 ± 0.04 times more than tsv)
+  tsv: 12.4 MB (min: 12.1 MB, max: 12.5 MB)
 
 Large single file benchmark complete!
 
@@ -222,32 +222,32 @@ Preflight (per-formatter parse check):
   oxfmt: clean (2329 files, 2224 would change)
   → all formatters accept the whole corpus; nothing excluded
 Benchmark 1: prettier
-  Time (mean ± σ):     10.894 s ±  0.071 s    [User: 19.118 s, System: 0.673 s]
-  Range (min … max):   10.795 s … 10.989 s    10 runs
+  Time (mean ± σ):     11.525 s ±  0.138 s    [User: 19.817 s, System: 0.682 s]
+  Range (min … max):   11.333 s … 11.726 s    10 runs
 
 Benchmark 2: prettier+oxc-parser
-  Time (mean ± σ):      8.778 s ±  0.065 s    [User: 11.908 s, System: 0.494 s]
-  Range (min … max):    8.685 s …  8.895 s    10 runs
+  Time (mean ± σ):      9.226 s ±  0.068 s    [User: 12.875 s, System: 0.539 s]
+  Range (min … max):    9.079 s …  9.308 s    10 runs
 
 Benchmark 3: biome
-  Time (mean ± σ):     247.4 ms ±   3.2 ms    [User: 1897.3 ms, System: 288.0 ms]
-  Range (min … max):   241.7 ms … 252.3 ms    10 runs
+  Time (mean ± σ):     251.1 ms ±   3.9 ms    [User: 1899.4 ms, System: 298.9 ms]
+  Range (min … max):   243.6 ms … 257.5 ms    10 runs
 
 Benchmark 4: oxfmt
-  Time (mean ± σ):     121.1 ms ±   2.1 ms    [User: 582.9 ms, System: 297.3 ms]
-  Range (min … max):   116.9 ms … 123.1 ms    10 runs
+  Time (mean ± σ):     123.1 ms ±   1.9 ms    [User: 616.5 ms, System: 273.0 ms]
+  Range (min … max):   121.3 ms … 127.1 ms    10 runs
 
 Summary
   oxfmt ran
     2.04 ± 0.04 times faster than biome
-   72.51 ± 1.37 times faster than prettier+oxc-parser
-   89.98 ± 1.66 times faster than prettier
+   74.93 ± 1.30 times faster than prettier+oxc-parser
+   93.60 ± 1.85 times faster than prettier
 
 Memory Usage:
-  prettier: 423.0 MB (min: 400.7 MB, max: 462.1 MB, 2.13 ± 0.12 times more than oxfmt)
-  prettier+oxc-parser: 268.6 MB (min: 251.9 MB, max: 280.0 MB, 1.35 ± 0.06 times more than oxfmt)
-  biome: 205.1 MB (min: 200.0 MB, max: 210.1 MB, 1.03 ± 0.02 times more than oxfmt)
-  oxfmt: 198.6 MB (min: 193.4 MB, max: 203.0 MB)
+  prettier: 400.7 MB (min: 376.4 MB, max: 438.8 MB, 2.01 ± 0.11 times more than oxfmt)
+  prettier+oxc-parser: 265.9 MB (min: 250.7 MB, max: 285.3 MB, 1.33 ± 0.07 times more than oxfmt)
+  biome: 204.4 MB (min: 200.2 MB, max: 208.2 MB, 1.03 ± 0.03 times more than oxfmt)
+  oxfmt: 199.3 MB (min: 191.7 MB, max: 202.8 MB)
 
 JS/TS (no embedded) benchmark complete!
 
@@ -268,20 +268,20 @@ Preflight (per-formatter parse check):
   oxfmt: clean (5615 files, 4694 would change)
   → all formatters accept the whole corpus; nothing excluded
 Benchmark 1: prettier+oxc-parser
-  Time (mean ± σ):     31.441 s ±  0.188 s    [User: 40.661 s, System: 1.840 s]
-  Range (min … max):   31.278 s … 31.646 s    3 runs
+  Time (mean ± σ):     32.629 s ±  0.175 s    [User: 42.895 s, System: 1.914 s]
+  Range (min … max):   32.439 s … 32.785 s    3 runs
 
 Benchmark 2: oxfmt
-  Time (mean ± σ):      2.134 s ±  0.033 s    [User: 19.856 s, System: 1.837 s]
-  Range (min … max):    2.098 s …  2.162 s    3 runs
+  Time (mean ± σ):      2.126 s ±  0.044 s    [User: 19.806 s, System: 1.832 s]
+  Range (min … max):    2.089 s …  2.175 s    3 runs
 
 Summary
   oxfmt ran
-   14.73 ± 0.24 times faster than prettier+oxc-parser
+   15.35 ± 0.33 times faster than prettier+oxc-parser
 
 Memory Usage:
-  prettier+oxc-parser: 1269.2 MB (min: 1267.6 MB, max: 1270.8 MB, 0.84 ± 0.02 times more than oxfmt)
-  oxfmt: 1506.3 MB (min: 1473.5 MB, max: 1525.0 MB)
+  prettier+oxc-parser: 1306.8 MB (min: 1306.5 MB, max: 1307.0 MB, 0.86 ± 0.01 times more than oxfmt)
+  oxfmt: 1524.7 MB (min: 1500.8 MB, max: 1541.8 MB)
 
 Mixed (embedded) benchmark complete!
 
@@ -302,20 +302,20 @@ Preflight (per-formatter parse check):
   oxfmt: clean (2312 files, 2079 would change)
   → all formatters accept the whole corpus; nothing excluded
 Benchmark 1: prettier+oxc-parser
-  Time (mean ± σ):     23.469 s ±  0.168 s    [User: 32.067 s, System: 1.461 s]
-  Range (min … max):   23.276 s … 23.570 s    3 runs
+  Time (mean ± σ):     24.428 s ±  0.099 s    [User: 33.500 s, System: 1.511 s]
+  Range (min … max):   24.318 s … 24.507 s    3 runs
 
 Benchmark 2: oxfmt
-  Time (mean ± σ):      2.186 s ±  0.021 s    [User: 19.209 s, System: 1.928 s]
-  Range (min … max):    2.162 s …  2.204 s    3 runs
+  Time (mean ± σ):      2.177 s ±  0.061 s    [User: 19.480 s, System: 1.863 s]
+  Range (min … max):    2.109 s …  2.228 s    3 runs
 
 Summary
   oxfmt ran
-   10.73 ± 0.13 times faster than prettier+oxc-parser
+   11.22 ± 0.32 times faster than prettier+oxc-parser
 
 Memory Usage:
-  prettier+oxc-parser: 665.3 MB (min: 623.2 MB, max: 694.4 MB, 0.35 ± 0.02 times more than oxfmt)
-  oxfmt: 1917.9 MB (min: 1838.8 MB, max: 2002.1 MB)
+  prettier+oxc-parser: 575.5 MB (min: 556.3 MB, max: 594.9 MB, 0.30 ± 0.01 times more than oxfmt)
+  oxfmt: 1927.5 MB (min: 1848.4 MB, max: 1983.2 MB)
 
 Full features benchmark complete!
 
@@ -342,50 +342,50 @@ Preflight (per-formatter parse check):
   tsv: clean (1648 files, 1644 would change)
   → all formatters accept the whole corpus; nothing excluded
 Benchmark 1: prettier
-  Time (mean ± σ):      7.939 s ±  0.036 s    [User: 13.755 s, System: 0.545 s]
-  Range (min … max):    7.885 s …  8.009 s    10 runs
+  Time (mean ± σ):      8.394 s ±  0.100 s    [User: 14.533 s, System: 0.524 s]
+  Range (min … max):    8.164 s …  8.551 s    10 runs
 
 Benchmark 2: prettier+oxc-parser
-  Time (mean ± σ):      6.418 s ±  0.065 s    [User: 8.793 s, System: 0.430 s]
-  Range (min … max):    6.306 s …  6.491 s    10 runs
+  Time (mean ± σ):      6.542 s ±  0.148 s    [User: 9.033 s, System: 0.420 s]
+  Range (min … max):    6.306 s …  6.687 s    10 runs
 
 Benchmark 3: biome
-  Time (mean ± σ):     194.4 ms ±   2.4 ms    [User: 1309.9 ms, System: 211.9 ms]
-  Range (min … max):   190.4 ms … 198.8 ms    10 runs
+  Time (mean ± σ):     193.5 ms ±   3.4 ms    [User: 1286.5 ms, System: 238.7 ms]
+  Range (min … max):   186.3 ms … 197.5 ms    10 runs
 
 Benchmark 4: oxfmt
-  Time (mean ± σ):     102.2 ms ±   3.5 ms    [User: 407.9 ms, System: 238.4 ms]
-  Range (min … max):    96.1 ms … 107.0 ms    10 runs
+  Time (mean ± σ):     103.5 ms ±   1.6 ms    [User: 406.2 ms, System: 241.1 ms]
+  Range (min … max):   101.1 ms … 106.1 ms    10 runs
 
 Benchmark 5: bun-fmt
-  Time (mean ± σ):      64.8 ms ±   0.4 ms    [User: 294.3 ms, System: 312.7 ms]
-  Range (min … max):    64.4 ms …  65.6 ms    10 runs
+  Time (mean ± σ):      65.0 ms ±   0.7 ms    [User: 308.2 ms, System: 304.2 ms]
+  Range (min … max):    64.1 ms …  66.3 ms    10 runs
 
 Benchmark 6: tsv-npm
-  Time (mean ± σ):      58.8 ms ±   1.0 ms    [User: 184.2 ms, System: 125.6 ms]
-  Range (min … max):    57.5 ms …  60.4 ms    10 runs
+  Time (mean ± σ):      60.2 ms ±   1.0 ms    [User: 198.1 ms, System: 121.0 ms]
+  Range (min … max):    58.9 ms …  61.9 ms    10 runs
 
 Benchmark 7: tsv
-  Time (mean ± σ):      34.3 ms ±   0.4 ms    [User: 173.2 ms, System: 114.4 ms]
-  Range (min … max):    33.7 ms …  35.3 ms    10 runs
+  Time (mean ± σ):      34.4 ms ±   0.4 ms    [User: 171.8 ms, System: 116.0 ms]
+  Range (min … max):    33.9 ms …  35.1 ms    10 runs
 
 Summary
   tsv ran
-    1.72 ± 0.04 times faster than tsv-npm
+    1.75 ± 0.04 times faster than tsv-npm
     1.89 ± 0.03 times faster than bun-fmt
-    2.98 ± 0.11 times faster than oxfmt
-    5.67 ± 0.10 times faster than biome
-  187.27 ± 3.04 times faster than prettier+oxc-parser
-  231.64 ± 3.12 times faster than prettier
+    3.01 ± 0.06 times faster than oxfmt
+    5.63 ± 0.12 times faster than biome
+  190.36 ± 4.86 times faster than prettier+oxc-parser
+  244.25 ± 4.11 times faster than prettier
 
 Memory Usage:
-  prettier: 406.1 MB (min: 356.6 MB, max: 527.6 MB, 21.75 ± 2.55 times more than tsv)
-  prettier+oxc-parser: 259.6 MB (min: 246.6 MB, max: 286.2 MB, 13.90 ± 0.87 times more than tsv)
-  biome: 161.2 MB (min: 154.1 MB, max: 164.0 MB, 8.63 ± 0.22 times more than tsv)
-  oxfmt: 193.3 MB (min: 187.8 MB, max: 197.9 MB, 10.35 ± 0.28 times more than tsv)
-  bun-fmt: 50.4 MB (min: 50.0 MB, max: 50.7 MB, 2.70 ± 0.05 times more than tsv)
-  tsv-npm: 48.1 MB (min: 47.9 MB, max: 48.3 MB, 2.58 ± 0.05 times more than tsv)
-  tsv: 18.7 MB (min: 18.3 MB, max: 19.5 MB)
+  prettier: 384.1 MB (min: 336.9 MB, max: 423.3 MB, 20.39 ± 1.43 times more than tsv)
+  prettier+oxc-parser: 270.9 MB (min: 250.9 MB, max: 311.1 MB, 14.38 ± 1.06 times more than tsv)
+  biome: 159.8 MB (min: 157.4 MB, max: 164.3 MB, 8.48 ± 0.26 times more than tsv)
+  oxfmt: 192.3 MB (min: 185.6 MB, max: 202.8 MB, 10.21 ± 0.38 times more than tsv)
+  bun-fmt: 50.4 MB (min: 50.2 MB, max: 50.7 MB, 2.68 ± 0.08 times more than tsv)
+  tsv-npm: 49.9 MB (min: 48.6 MB, max: 50.3 MB, 2.65 ± 0.08 times more than tsv)
+  tsv: 18.8 MB (min: 17.8 MB, max: 19.5 MB)
 
 TypeScript-only (non-JSX subset) benchmark complete!
 
@@ -408,32 +408,32 @@ Preflight (per-formatter parse check):
   tsv: clean (1150 files, 980 would change)
   → all formatters accept the whole corpus; nothing excluded
 Benchmark 1: rsvelte-fmt
-  Time (mean ± σ):     162.2 ms ±   5.0 ms    [User: 603.5 ms, System: 659.3 ms]
-  Range (min … max):   155.4 ms … 174.4 ms    10 runs
+  Time (mean ± σ):     161.2 ms ±   2.8 ms    [User: 585.9 ms, System: 658.0 ms]
+  Range (min … max):   155.7 ms … 165.8 ms    10 runs
 
 Benchmark 2: bun-fmt
-  Time (mean ± σ):      60.0 ms ±   0.3 ms    [User: 394.6 ms, System: 187.2 ms]
-  Range (min … max):    59.4 ms …  60.5 ms    10 runs
+  Time (mean ± σ):      59.9 ms ±   0.5 ms    [User: 404.7 ms, System: 173.0 ms]
+  Range (min … max):    58.9 ms …  60.6 ms    10 runs
 
 Benchmark 3: tsv-npm
-  Time (mean ± σ):      45.9 ms ±   1.0 ms    [User: 118.0 ms, System: 82.6 ms]
-  Range (min … max):    44.5 ms …  47.7 ms    10 runs
+  Time (mean ± σ):      46.1 ms ±   1.0 ms    [User: 119.7 ms, System: 81.6 ms]
+  Range (min … max):    45.3 ms …  48.1 ms    10 runs
 
 Benchmark 4: tsv
-  Time (mean ± σ):      21.1 ms ±   0.4 ms    [User: 101.2 ms, System: 72.2 ms]
-  Range (min … max):    20.6 ms …  22.0 ms    10 runs
+  Time (mean ± σ):      21.3 ms ±   0.4 ms    [User: 99.8 ms, System: 74.0 ms]
+  Range (min … max):    20.7 ms …  22.2 ms    10 runs
 
 Summary
   tsv ran
-    2.17 ± 0.06 times faster than tsv-npm
-    2.85 ± 0.06 times faster than bun-fmt
-    7.68 ± 0.28 times faster than rsvelte-fmt
+    2.16 ± 0.07 times faster than tsv-npm
+    2.81 ± 0.06 times faster than bun-fmt
+    7.56 ± 0.20 times faster than rsvelte-fmt
 
 Memory Usage:
-  rsvelte-fmt: 131.0 MB (min: 122.1 MB, max: 142.0 MB, 10.20 ± 0.44 times more than tsv)
-  bun-fmt: 52.5 MB (min: 52.0 MB, max: 53.0 MB, 4.09 ± 0.07 times more than tsv)
-  tsv-npm: 48.2 MB (min: 48.1 MB, max: 48.3 MB, 3.75 ± 0.06 times more than tsv)
-  tsv: 12.8 MB (min: 12.6 MB, max: 13.1 MB)
+  rsvelte-fmt: 137.7 MB (min: 122.0 MB, max: 152.1 MB, 10.69 ± 0.81 times more than tsv)
+  bun-fmt: 52.4 MB (min: 51.9 MB, max: 52.9 MB, 4.07 ± 0.07 times more than tsv)
+  tsv-npm: 50.1 MB (min: 49.9 MB, max: 50.4 MB, 3.89 ± 0.06 times more than tsv)
+  tsv: 12.9 MB (min: 12.5 MB, max: 13.2 MB)
 
 Svelte benchmark complete!
 
@@ -456,38 +456,38 @@ Preflight (per-formatter parse check):
   tsv: clean (1 file, 1 would change)
   → all formatters accept the whole corpus; nothing excluded
 Benchmark 1: tsv-wasm-bun
-  Time (mean ± σ):      93.1 ms ±   2.9 ms    [User: 418.5 ms, System: 66.6 ms]
-  Range (min … max):    88.7 ms … 101.0 ms    20 runs
+  Time (mean ± σ):      91.3 ms ±   2.7 ms    [User: 406.3 ms, System: 74.9 ms]
+  Range (min … max):    87.6 ms …  99.5 ms    20 runs
 
 Benchmark 2: tsv-wasm
-  Time (mean ± σ):     170.4 ms ±   3.5 ms    [User: 369.0 ms, System: 52.0 ms]
-  Range (min … max):   167.0 ms … 179.0 ms    20 runs
+  Time (mean ± σ):     173.2 ms ±   2.4 ms    [User: 362.9 ms, System: 65.2 ms]
+  Range (min … max):   168.5 ms … 177.2 ms    20 runs
 
 Benchmark 3: tsv-npm
-  Time (mean ± σ):      36.7 ms ±   0.6 ms    [User: 22.9 ms, System: 15.8 ms]
-  Range (min … max):    35.7 ms …  37.7 ms    20 runs
+  Time (mean ± σ):      37.5 ms ±   1.0 ms    [User: 23.6 ms, System: 16.0 ms]
+  Range (min … max):    36.1 ms …  40.0 ms    20 runs
 
 Benchmark 4: tsv-npm-bun
-  Time (mean ± σ):      20.8 ms ±   0.4 ms    [User: 9.2 ms, System: 11.9 ms]
-  Range (min … max):    20.0 ms …  21.5 ms    20 runs
+  Time (mean ± σ):      20.5 ms ±   0.3 ms    [User: 10.4 ms, System: 10.4 ms]
+  Range (min … max):    19.9 ms …  21.2 ms    20 runs
 
 Benchmark 5: tsv
-  Time (mean ± σ):      12.7 ms ±   0.3 ms    [User: 7.9 ms, System: 4.8 ms]
-  Range (min … max):    12.3 ms …  13.7 ms    20 runs
+  Time (mean ± σ):      12.5 ms ±   0.4 ms    [User: 7.7 ms, System: 4.8 ms]
+  Range (min … max):    11.9 ms …  13.2 ms    20 runs
 
 Summary
   tsv ran
     1.64 ± 0.05 times faster than tsv-npm-bun
-    2.89 ± 0.09 times faster than tsv-npm
-    7.35 ± 0.30 times faster than tsv-wasm-bun
-   13.44 ± 0.45 times faster than tsv-wasm
+    2.99 ± 0.12 times faster than tsv-npm
+    7.28 ± 0.30 times faster than tsv-wasm-bun
+   13.81 ± 0.43 times faster than tsv-wasm
 
 Memory Usage:
-  tsv-wasm-bun: 130.8 MB (min: 124.8 MB, max: 136.0 MB, 10.65 ± 0.23 times more than tsv)
-  tsv-wasm: 125.4 MB (min: 121.5 MB, max: 127.7 MB, 10.21 ± 0.17 times more than tsv)
-  tsv-npm: 48.1 MB (min: 46.0 MB, max: 48.4 MB, 3.92 ± 0.06 times more than tsv)
-  tsv-npm-bun: 28.7 MB (min: 28.5 MB, max: 28.9 MB, 2.34 ± 0.02 times more than tsv)
-  tsv: 12.3 MB (min: 12.0 MB, max: 12.4 MB)
+  tsv-wasm-bun: 131.2 MB (min: 122.9 MB, max: 137.8 MB, 10.60 ± 0.28 times more than tsv)
+  tsv-wasm: 122.7 MB (min: 118.6 MB, max: 126.8 MB, 9.91 ± 0.21 times more than tsv)
+  tsv-npm: 50.0 MB (min: 47.9 MB, max: 50.5 MB, 4.04 ± 0.06 times more than tsv)
+  tsv-npm-bun: 28.7 MB (min: 28.5 MB, max: 28.9 MB, 2.32 ± 0.02 times more than tsv)
+  tsv: 12.4 MB (min: 12.1 MB, max: 12.6 MB)
 
 tsv delivery benchmark complete!
 
